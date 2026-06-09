@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Life Quest - Unit 1 Review</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --blue: #0B2D5C;
+            --yellow: #F5B700;
+            --pink: #D81B60;
+            --bg: #F8FAFC;
+            --text: #1F2937;
+            --muted: #6B7280;
+            --white: #FFFFFF;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .text-primary-blue { color: var(--blue); }
+        .text-primary-pink { color: var(--pink); }
+        .bg-primary-blue { background-color: var(--blue); }
+        .bg-primary-yellow { background-color: var(--yellow); }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--blue), #123F7A);
+            border-radius: 0 0 36px 36px;
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--blue);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(245, 183, 0, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 183, 0, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--pink);
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(216, 27, 96, 0.4);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 27, 96, 0.6);
+        }
+
+        .topic-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 28px rgba(11, 45, 92, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .topic-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 183, 0, 0.5);
+            box-shadow: 0 14px 32px rgba(11, 45, 92, 0.12);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .level-NhanBiet { background: #DBEAFE; color: #0B2D5C; }
+        .level-ThongHieu { background: #FEF3C7; color: #92400E; }
+        .level-VanDung { background: #FCE7F3; color: #9D174D; }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--blue);
+            color: white;
+        }
+        .tab-btn.inactive {
+            background: #E5E7EB;
+            color: var(--muted);
+        }
+        .tab-btn.inactive:hover {
+            background: #D1D5DB;
+        }
+
+        .option-card {
+            border: 2px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-card:hover {
+            border-color: var(--blue);
+            background-color: #F0F4F8;
+        }
+        .option-card.selected {
+            border-color: var(--blue);
+            background-color: #DBEAFE;
+        }
+        
+        .input-blank {
+            border: 2px solid #D1D5DB;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+            max-width: 300px;
+        }
+        .input-blank:focus {
+            border-color: var(--blue);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // --- DATA SECTION ---
+        const topicsData = [
+            { id: "healthy-lifestyle", title: "Healthy Lifestyle", icon: "fa-heart-pulse", color: "text-red-500", description: "Learn words and phrases about living a healthy life." },
+            { id: "health-fitness", title: "Health and Fitness", icon: "fa-dumbbell", color: "text-blue-500", description: "Practise vocabulary about fitness, muscles and physical activity." },
+            { id: "food-health", title: "Food and Health", icon: "fa-apple-whole", color: "text-green-500", description: "Review words about food, nutrients and healthy eating." },
+            { id: "exercise-routines", title: "Exercise Routines", icon: "fa-person-running", color: "text-orange-500", description: "Learn how to talk about regular exercise and workout habits." },
+            { id: "bacteria-viruses", title: "Bacteria and Viruses", icon: "fa-shield-virus", color: "text-purple-500", description: "Practise words about infections, diseases and antibiotics." },
+            { id: "healthy-habits", title: "Healthy Habits", icon: "fa-star", color: "text-yellow-500", description: "Review good habits for a long and healthy life." }
+        ];
+
+        const learnContent = {
+            "healthy-lifestyle": [
+                { en: "healthy", vi: "khỏe mạnh" },
+                { en: "healthy lifestyle", vi: "lối sống lành mạnh" },
+                { en: "stay healthy", vi: "duy trì sức khỏe" },
+                { en: "avoid bad habits", vi: "tránh thói quen xấu" }
+            ],
+            "food-health": [
+                { en: "balanced diet", vi: "chế độ ăn cân bằng" },
+                { en: "nutrient", vi: "chất dinh dưỡng" },
+                { en: "ingredient", vi: "thành phần, nguyên liệu" },
+                { en: "food poisoning", vi: "ngộ độc thực phẩm" }
+            ],
+             // Fallback for others
+            "default": [
+                { en: "Review vocabulary", vi: "Ôn tập từ vựng" },
+                { en: "Practise grammar", vi: "Thực hành ngữ pháp" }
+            ]
+        };
+
+        const questionsData = [
+            // Topic 1
+            { id: "t1-1", topicId: "healthy-lifestyle", type: "mcq", level: "Nhận biết", question: "What does 'a healthy lifestyle' mean?", options: ["A busy life", "A way of living that is good for health", "A rich life", "A boring life"], answer: "A way of living that is good for health" },
+            { id: "t1-2", topicId: "healthy-lifestyle", type: "mcq", level: "Thông hiểu", question: "To live a long and healthy life, people should _____.", options: ["eat more fast food", "exercise regularly", "sleep less", "avoid vegetables"], answer: "exercise regularly" },
+            { id: "t1-3", topicId: "healthy-lifestyle", type: "fill", level: "Nhận biết", question: "We should take care of our _____ to stay healthy.", answer: "body" },
+            { id: "t1-4", topicId: "healthy-lifestyle", type: "matching", level: "Thông hiểu", question: "Match: 'avoid bad habits' means...", options: ["tránh thói quen xấu", "tạo thói quen tốt", "thức khuya", "ăn nhiều đường"], answer: "tránh thói quen xấu" },
+            { id: "t1-5", topicId: "healthy-lifestyle", type: "mcq", level: "Vận dụng", question: "Which sentence shows a healthy lifestyle?", options: ["I never do exercise.", "I eat vegetables and sleep enough.", "I drink sugary drinks every day.", "I stay up late every night."], answer: "I eat vegetables and sleep enough." },
+
+            // Topic 2
+            { id: "t2-1", topicId: "health-fitness", type: "mcq", level: "Nhận biết", question: "'Keep fit' means _____.", options: ["stay healthy and strong", "become sick", "eat badly", "sleep late"], answer: "stay healthy and strong" },
+            { id: "t2-2", topicId: "health-fitness", type: "fill", level: "Thông hiểu", question: "Doing exercise regularly helps us stay in _____.", answer: "shape" },
+            { id: "t2-3", topicId: "health-fitness", type: "matching", level: "Vận dụng", question: "Match: 'build muscle' means...", options: ["giảm cân", "phát triển cơ bắp", "tinh thần thoải mái", "mất ngủ"], answer: "phát triển cơ bắp" },
+
+            // Topic 3
+            { id: "t3-1", topicId: "food-health", type: "mcq", level: "Nhận biết", question: "A 'balanced diet' means _____.", options: ["eating only meat", "eating different healthy foods", "eating no food", "eating only sweets"], answer: "eating different healthy foods" },
+            { id: "t3-2", topicId: "food-health", type: "fill", level: "Nhận biết", question: "Food gives us _____.", answer: "energy" },
+            { id: "t3-3", topicId: "food-health", type: "mcq", level: "Vận dụng", question: "Which sentence is best?", options: ["We should cut down on fast food.", "We should eat fast food every meal.", "We should avoid fruit.", "We should drink more sugary drinks."], answer: "We should cut down on fast food." },
+
+            // Topic 4
+            { id: "t4-1", topicId: "exercise-routines", type: "fill", level: "Thông hiểu", question: "My brother works _____ at the gym twice a week.", answer: "out" },
+            { id: "t4-2", topicId: "exercise-routines", type: "mcq", level: "Vận dụng", question: "Which sentence uses present perfect correctly?", options: ["She has worked out since January.", "She worked out since January.", "She has work out yesterday.", "She work out last week."], answer: "She has worked out since January." },
+            { id: "t4-3", topicId: "exercise-routines", type: "matching", level: "Nhận biết", question: "Match: 'lose weight' means...", options: ["tăng cân", "giảm cân", "giữ dáng", "thừa cân"], answer: "giảm cân" },
+
+            // Topic 5
+            { id: "t5-1", topicId: "bacteria-viruses", type: "mcq", level: "Nhận biết", question: "'Bacteria' means _____.", options: ["vi khuẩn", "cơ bắp", "năng lượng", "công thức"], answer: "vi khuẩn" },
+            { id: "t5-2", topicId: "bacteria-viruses", type: "fill", level: "Thông hiểu", question: "Washing hands can help prevent _____.", answer: "disease" }, // or diseases
+            { id: "t5-3", topicId: "bacteria-viruses", type: "matching", level: "Thông hiểu", question: "Match: 'take antibiotics' means...", options: ["uống thuốc kháng sinh", "tiêm vắc xin", "tập thể dục", "ngủ đủ giấc"], answer: "uống thuốc kháng sinh" },
+
+            // Topic 6
+            { id: "t6-1", topicId: "healthy-habits", type: "mcq", level: "Nhận biết", question: "'Get enough sleep' means _____.", options: ["ngủ đủ giấc", "ăn nhanh", "bỏ thuốc", "mắc bệnh"], answer: "ngủ đủ giấc" },
+            { id: "t6-2", topicId: "healthy-habits", type: "fill", level: "Nhận biết", question: "We should _____ down on sugary drinks.", answer: "cut" },
+            { id: "t6-3", topicId: "healthy-habits", type: "mcq", level: "Vận dụng", question: "Which sentence uses past simple correctly?", options: ["She gave up smoking last year.", "She has gave up smoking yesterday.", "She give up smoking last year.", "She has give up smoking."], answer: "She gave up smoking last year." }
+        ];
+
+        // --- COMPONENTS ---
+
+        const { useState, useEffect, useMemo } = React;
+
+        const LevelBadge = ({ level }) => {
+            const classMap = {
+                "Nhận biết": "level-NhanBiet",
+                "Thông hiểu": "level-ThongHieu",
+                "Vận dụng": "level-VanDung"
+            };
+            return (
+                <span className={`level-badge ${classMap[level] || 'bg-gray-200 text-gray-700'}`}>
+                    {level}
+                </span>
+            );
+        };
+
+        const Header = ({ setView }) => (
+            <header className="bg-white px-6 py-4 flex justify-between items-center shadow-sm sticky top-0 z-50">
+                <div className="flex items-center gap-3 cursor-pointer" onClick={() => setView('home')}>
+                    <div className="w-10 h-10 rounded-full bg-primary-yellow flex items-center justify-center text-primary-blue text-xl">
+                        <i className="fa-solid fa-leaf"></i>
+                    </div>
+                    <h1 className="text-xl font-bold text-primary-blue hidden sm:block">Healthy Life Quest</h1>
+                </div>
+                <nav className="flex items-center gap-4 sm:gap-6 font-semibold text-gray-600">
+                    <button onClick={() => setView('home')} className="hover:text-primary-blue transition-colors">Home</button>
+                    <button onClick={() => setView('random')} className="hover:text-primary-pink transition-colors hidden sm:block">Random Practice</button>
+                    <div className="bg-blue-50 text-primary-blue px-3 py-1 rounded-full text-sm font-bold border border-blue-200">
+                        Unit 1 - Grade 11
+                    </div>
+                </nav>
+            </header>
+        );
+
+        const QuizInterface = ({ questions, onComplete, topicTitle }) => {
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [selectedAnswer, setSelectedAnswer] = useState("");
+            const [fillAnswer, setFillAnswer] = useState("");
+            const [showExplanation, setShowExplanation] = useState(false);
+            const [isCorrect, setIsCorrect] = useState(null);
+            const [score, setScore] = useState(0);
+            const [mistakes, setMistakes] = useState([]);
+
+            const currentQ = questions[currentIndex];
+
+            const checkAnswer = () => {
+                let correct = false;
+                if (currentQ.type === 'mcq' || currentQ.type === 'matching') {
+                    correct = selectedAnswer === currentQ.answer;
+                } else if (currentQ.type === 'fill') {
+                    correct = fillAnswer.trim().toLowerCase() === currentQ.answer.toLowerCase();
+                }
+
+                setIsCorrect(correct);
+                setShowExplanation(true);
+                
+                if (correct) {
+                    setScore(prev => prev + 1);
+                } else {
+                    setMistakes(prev => [...prev, currentQ]);
+                }
+            };
+
+            const nextQuestion = () => {
+                if (currentIndex < questions.length - 1) {
+                    setCurrentIndex(prev => prev + 1);
+                    setSelectedAnswer("");
+                    setFillAnswer("");
+                    setShowExplanation(false);
+                    setIsCorrect(null);
+                } else {
+                    onComplete(score, questions.length, mistakes);
+                }
+            };
+
+            if (!currentQ) return <div>Loading...</div>;
+
+            return (
+                <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-lg p-6 sm:p-8 mt-6">
+                    <div className="flex justify-between items-center mb-6">
+                        <span className="text-sm font-bold text-gray-500 uppercase tracking-wider">
+                            {topicTitle}
+                        </span>
+                        <span className="bg-gray-100 text-gray-700 px-4 py-1 rounded-full font-bold">
+                            Question {currentIndex + 1} / {questions.length}
+                        </span>
+                    </div>
+
+                    <div className="mb-6">
+                        <LevelBadge level={currentQ.level} />
+                        <h2 className="text-2xl font-bold text-gray-800 mt-4 mb-2">
+                            {currentQ.question}
+                        </h2>
+                    </div>
+
+                    <div className="space-y-4 mb-8">
+                        {(currentQ.type === 'mcq' || currentQ.type === 'matching') && currentQ.options.map((opt, idx) => (
+                            <div 
+                                key={idx}
+                                onClick={() => !showExplanation && setSelectedAnswer(opt)}
+                                className={`option-card ${selectedAnswer === opt ? 'selected' : ''} ${showExplanation && opt === currentQ.answer ? 'border-green-500 bg-green-50' : ''} ${showExplanation && selectedAnswer === opt && !isCorrect ? 'border-red-500 bg-red-50' : ''}`}
+                            >
+                                <div className="flex items-center gap-3">
+                                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center
+                                        ${selectedAnswer === opt ? 'border-primary-blue' : 'border-gray-300'}
+                                        ${showExplanation && opt === currentQ.answer ? 'border-green-500 bg-green-500 text-white' : ''}
+                                        ${showExplanation && selectedAnswer === opt && !isCorrect ? 'border-red-500 bg-red-500 text-white' : ''}
+                                    `}>
+                                        {showExplanation && opt === currentQ.answer && <i className="fa-solid fa-check text-xs"></i>}
+                                        {showExplanation && selectedAnswer === opt && !isCorrect && <i className="fa-solid fa-xmark text-xs"></i>}
+                                        {!showExplanation && selectedAnswer === opt && <div className="w-3 h-3 bg-primary-blue rounded-full"></div>}
+                                    </div>
+                                    <span className="text-lg font-medium">{opt}</span>
+                                </div>
+                            </div>
+                        ))}
+
+                        {currentQ.type === 'fill' && (
+                            <div className="mt-4">
+                                <input 
+                                    type="text" 
+                                    value={fillAnswer}
+                                    onChange={(e) => setFillAnswer(e.target.value)}
+                                    disabled={showExplanation}
+                                    placeholder="Type your answer here..."
+                                    className={`input-blank ${showExplanation ? (isCorrect ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50') : ''}`}
+                                />
+                                {showExplanation && !isCorrect && (
+                                    <p className="text-green-600 font-bold mt-2">Correct answer: {currentQ.answer}</p>
+                                )}
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="border-t pt-6 flex justify-between items-center">
+                        <div>
+                            {showExplanation && (
+                                <div className={`flex items-center gap-2 font-bold ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
+                                    <i className={`fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} text-xl`}></i>
+                                    {isCorrect ? 'Excellent!' : 'Not quite right.'}
+                                </div>
+                            )}
+                        </div>
+                        
+                        {!showExplanation ? (
+                            <button 
+                                onClick={checkAnswer}
+                                disabled={(currentQ.type !== 'fill' && !selectedAnswer) || (currentQ.type === 'fill' && !fillAnswer.trim())}
+                                className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                Check Answer
+                            </button>
+                        ) : (
+                            <button onClick={nextQuestion} className="btn-secondary">
+                                {currentIndex < questions.length - 1 ? 'Next Question' : 'See Results'} <i className="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        // --- GIAO DIỆN MÀN HÌNH ĐĂNG NHẬP (Tách ra thành Component độc lập để sửa lỗi Hook) ---
+        const LoginScreen = ({ onLogin }) => {
+            const [formData, setFormData] = useState({ fullName: '', className: '', school: '' });
+            const [error, setError] = useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (!formData.fullName.trim() || !formData.className.trim() || !formData.school.trim()) {
+                    setError('Vui lòng điền đầy đủ thông tin của bạn!');
+                    return;
+                }
+                onLogin(formData);
+            };
+
+            return (
+                <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden bg-blue-50">
+                    {/* Background Decorations */}
+                    <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+                        <i className="fa-solid fa-heart-pulse absolute top-10 left-10 text-9xl text-primary-blue"></i>
+                        <i className="fa-solid fa-dumbbell absolute bottom-10 right-20 text-9xl text-primary-blue"></i>
+                    </div>
+
+                    <div className="bg-white p-8 sm:p-10 rounded-[32px] shadow-2xl w-full max-w-md relative z-10 border border-gray-100">
+                        <div className="text-center mb-8">
+                            <div className="w-20 h-20 rounded-full bg-primary-yellow flex items-center justify-center text-primary-blue text-4xl mx-auto mb-4 shadow-lg shadow-yellow-200">
+                                <i className="fa-solid fa-rocket"></i>
+                            </div>
+                            <h2 className="text-3xl font-extrabold text-primary-blue">Bắt đầu học tập</h2>
+                            <p className="text-gray-500 mt-2 font-medium">Nhập thông tin của bạn để lưu kết quả</p>
+                        </div>
+                        
+                        {error && <div className="bg-red-50 text-red-600 p-3 rounded-xl text-sm font-bold mb-6 text-center animate-bounce">{error}</div>}
+
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div>
+                                <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">Họ và tên</label>
+                                <input type="text" value={formData.fullName} onChange={e => setFormData({...formData, fullName: e.target.value})} className="w-full border-2 border-gray-200 rounded-2xl px-5 py-3.5 focus:border-primary-blue focus:ring-0 outline-none transition-colors font-medium bg-gray-50 focus:bg-white" placeholder="VD: Nguyễn Văn A" />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">Lớp</label>
+                                <input type="text" value={formData.className} onChange={e => setFormData({...formData, className: e.target.value})} className="w-full border-2 border-gray-200 rounded-2xl px-5 py-3.5 focus:border-primary-blue focus:ring-0 outline-none transition-colors font-medium bg-gray-50 focus:bg-white" placeholder="VD: 11A1" />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-bold text-gray-700 mb-2 ml-1">Trường</label>
+                                <input type="text" value={formData.school} onChange={e => setFormData({...formData, school: e.target.value})} className="w-full border-2 border-gray-200 rounded-2xl px-5 py-3.5 focus:border-primary-blue focus:ring-0 outline-none transition-colors font-medium bg-gray-50 focus:bg-white" placeholder="VD: THPT Chuyên..." />
+                            </div>
+                            <button type="submit" className="w-full btn-primary text-lg mt-4 py-4 rounded-2xl shadow-xl shadow-yellow-200">
+                                Vào làm bài <i className="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [view, setView] = useState('login'); 
+            const [userInfo, setUserInfo] = useState(null); 
+            const [activeTopic, setActiveTopic] = useState(null);
+            const [activeTab, setActiveTab] = useState('learn'); 
+            
+            // Quiz State
+            const [quizQuestions, setQuizQuestions] = useState([]);
+            const [quizResult, setQuizResult] = useState(null);
+
+            const GOOGLE_APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxeg02eUFkIO8FaagBg-Ozb75kJWu_p20sJiQeYFZ3A_YGbYTqzIfJ-EQ7lbgamcWBV/exec';
+
+            const startTopicPractice = (topicId) => {
+                const q = questionsData.filter(q => q.topicId === topicId);
+                // Shuffle for variety, limit to 10 if needed (currently small dataset)
+                setQuizQuestions(q.sort(() => Math.random() - 0.5));
+                setActiveTab('practice');
+            };
+
+            const startRandomPractice = () => {
+                // Get exactly 10 random questions from all topics
+                const shuffled = [...questionsData].sort(() => Math.random() - 0.5);
+                setQuizQuestions(shuffled.slice(0, 10));
+                setView('random');
+            };
+
+            const handleQuizComplete = (score, total, mistakes) => {
+                setQuizResult({ score, total, mistakes });
+                
+                // --- Gửi dữ liệu lên Google Sheets ---
+                if (GOOGLE_APP_SCRIPT_URL !== 'DÁN_LINK_CỦA_BẠN_VÀO_ĐÂY' && userInfo) {
+                    const dataToSend = {
+                        fullName: userInfo.fullName,
+                        className: userInfo.className,
+                        school: userInfo.school,
+                        topic: view === 'topic' ? activeTopic.title : 'Random Practice',
+                        score: `${score}/${total}`
+                    };
+
+                    fetch(GOOGLE_APP_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // Sử dụng no-cors để tránh lỗi chính sách bảo mật trình duyệt
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(dataToSend)
+                    }).catch(error => console.log('Lỗi khi gửi dữ liệu:', error));
+                }
+                // -------------------------------------
+
+                if (view === 'topic') {
+                    setActiveTab('review');
+                } else {
+                    setView('result');
+                }
+            };
+
+            const renderHome = () => (
+                <div className="pb-20">
+                    {/* Bổ sung thanh hiển thị thông tin học sinh */}
+                    <div className="bg-white py-2 px-6 shadow-sm border-b border-gray-100 flex justify-end gap-4 text-sm font-bold text-gray-600">
+                        <span><i className="fa-solid fa-user text-primary-blue"></i> {userInfo?.fullName}</span>
+                        <span><i className="fa-solid fa-graduation-cap text-primary-yellow"></i> {userInfo?.className}</span>
+                        <span><i className="fa-solid fa-school text-primary-pink"></i> {userInfo?.school}</span>
+                    </div>
+
+                    {/* Hero Section */}
+                    <div className="hero-section px-6 py-16 sm:py-20 text-center relative overflow-hidden">
+                        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                            <i className="fa-solid fa-heart-pulse absolute top-10 left-10 text-6xl"></i>
+                            <i className="fa-solid fa-apple-whole absolute bottom-10 right-20 text-8xl"></i>
+                            <i className="fa-solid fa-dumbbell absolute top-20 right-10 text-5xl"></i>
+                        </div>
+                        
+                        <div className="relative z-10 max-w-3xl mx-auto">
+                            <span className="bg-white/20 text-white px-4 py-1.5 rounded-full text-sm font-bold tracking-wide uppercase mb-6 inline-block backdrop-blur-sm border border-white/30">
+                                Learn • Practise • Build Habits
+                            </span>
+                            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                                Unit 1: A Long and <span className="text-primary-yellow">Healthy Life</span>
+                            </h2>
+                            <p className="text-lg sm:text-xl text-blue-100 mb-10 max-w-2xl mx-auto font-medium">
+                                Ôn tập từ vựng, collocations và ngữ pháp Past simple – Present perfect qua các câu hỏi tương tác thú vị.
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button onClick={startRandomPractice} className="btn-primary text-lg px-8">
+                                    <i className="fa-solid fa-play mr-2"></i> Bắt đầu học ngay
+                                </button>
+                                <button onClick={() => document.getElementById('topics-section').scrollIntoView({behavior: 'smooth'})} className="bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 py-3 px-8 rounded-full font-bold transition-all text-lg">
+                                    Xem chủ đề
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Quick Grammar Box */}
+                    <div className="max-w-4xl mx-auto px-6 -mt-8 relative z-20">
+                        <div className="bg-white rounded-2xl shadow-xl p-6 flex flex-col sm:flex-row gap-6 items-center border border-gray-100">
+                            <div className="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i className="fa-solid fa-book-open text-2xl text-primary-blue"></i>
+                            </div>
+                            <div>
+                                <h3 className="font-bold text-gray-800 text-lg mb-2">Quick Grammar Review</h3>
+                                <div className="grid sm:grid-cols-2 gap-4 text-sm text-gray-600">
+                                    <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                                        <strong className="text-primary-pink">Past Simple:</strong> Hành động đã kết thúc hoàn toàn trong quá khứ. <br/><em>(Ex: She gave up smoking last year.)</em>
+                                    </div>
+                                    <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
+                                        <strong className="text-primary-blue">Present Perfect:</strong> Hành động bắt đầu ở QK và có liên hệ tới hiện tại. <br/><em>(Ex: He has worked out since January.)</em>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Topics Grid */}
+                    <div id="topics-section" className="max-w-6xl mx-auto px-6 py-16">
+                        <div className="flex justify-between items-end mb-8">
+                            <div>
+                                <h2 className="text-3xl font-extrabold text-primary-blue mb-2">Chủ đề học tập</h2>
+                                <p className="text-gray-500">Chọn một chủ đề để bắt đầu ôn luyện chi tiết.</p>
+                            </div>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {topicsData.map(topic => (
+                                <div 
+                                    key={topic.id} 
+                                    className="topic-card group"
+                                    onClick={() => {
+                                        setActiveTopic(topic);
+                                        setActiveTab('learn');
+                                        setView('topic');
+                                    }}
+                                >
+                                    <div className="flex items-start justify-between mb-4">
+                                        <div className={`w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-2xl ${topic.color} group-hover:scale-110 transition-transform`}>
+                                            <i className={`fa-solid ${topic.icon}`}></i>
+                                        </div>
+                                        <div className="bg-blue-50 text-primary-blue text-xs font-bold px-3 py-1 rounded-full">
+                                            {questionsData.filter(q => q.topicId === topic.id).length} items
+                                        </div>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-800 mb-2">{topic.title}</h3>
+                                    <p className="text-gray-500 text-sm leading-relaxed">{topic.description}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+
+            const renderTopicView = () => {
+                if (!activeTopic) return null;
+                
+                const vocabData = learnContent[activeTopic.id] || learnContent['default'];
+
+                return (
+                    <div className="max-w-4xl mx-auto px-4 py-8">
+                        <button onClick={() => setView('home')} className="text-gray-500 hover:text-primary-blue mb-6 font-bold flex items-center gap-2 transition-colors">
+                            <i className="fa-solid fa-arrow-left"></i> Back to Topics
+                        </button>
+                        
+                        <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 mb-8 flex flex-col sm:flex-row gap-6 items-center">
+                            <div className={`w-20 h-20 rounded-3xl bg-gray-50 flex items-center justify-center text-4xl ${activeTopic.color}`}>
+                                <i className={`fa-solid ${activeTopic.icon}`}></i>
+                            </div>
+                            <div>
+                                <h2 className="text-3xl font-extrabold text-primary-blue mb-2">{activeTopic.title}</h2>
+                                <p className="text-gray-600">{activeTopic.description}</p>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-wrap gap-2 mb-8 bg-gray-100 p-1.5 rounded-full inline-flex">
+                            <button 
+                                className={`tab-btn ${activeTab === 'learn' ? 'active shadow-md' : 'inactive'}`}
+                                onClick={() => setActiveTab('learn')}
+                            >
+                                <i className="fa-solid fa-book mr-2"></i> 1. Learn
+                            </button>
+                            <button 
+                                className={`tab-btn ${activeTab === 'practice' ? 'active shadow-md' : 'inactive'}`}
+                                onClick={() => startTopicPractice(activeTopic.id)}
+                            >
+                                <i className="fa-solid fa-pen-to-square mr-2"></i> 2. Practice
+                            </button>
+                            <button 
+                                className={`tab-btn ${activeTab === 'review' ? 'active shadow-md' : 'inactive'}`}
+                                onClick={() => setActiveTab('review')}
+                                disabled={!quizResult}
+                            >
+                                <i className="fa-solid fa-chart-pie mr-2"></i> 3. Review
+                            </button>
+                        </div>
+
+                        {activeTab === 'learn' && (
+                            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                                <h3 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                                    <i className="fa-solid fa-list-check text-primary-yellow"></i> Từ vựng & Cụm từ cần nhớ
+                                </h3>
+                                <div className="grid sm:grid-cols-2 gap-4">
+                                    {vocabData.map((item, idx) => (
+                                        <div key={idx} className="flex justify-between items-center p-4 rounded-2xl bg-gray-50 border border-gray-100 hover:border-blue-200 transition-colors">
+                                            <span className="font-bold text-primary-blue text-lg">{item.en}</span>
+                                            <span className="text-gray-600 font-medium">{item.vi}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="mt-8 text-center">
+                                    <button onClick={() => startTopicPractice(activeTopic.id)} className="btn-primary">
+                                        Bắt đầu luyện tập ngay <i className="fa-solid fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'practice' && (
+                            <QuizInterface 
+                                questions={quizQuestions} 
+                                onComplete={handleQuizComplete} 
+                                topicTitle={activeTopic.title}
+                            />
+                        )}
+
+                        {activeTab === 'review' && quizResult && (
+                            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 text-center">
+                                <div className="w-24 h-24 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-6">
+                                    <i className="fa-solid fa-trophy text-5xl text-primary-yellow"></i>
+                                </div>
+                                <h2 className="text-3xl font-extrabold text-gray-800 mb-2">Hoàn thành bài tập!</h2>
+                                <p className="text-gray-500 mb-8">Điểm số của bạn</p>
+                                
+                                <div className="text-6xl font-black text-primary-blue mb-8">
+                                    {quizResult.score} <span className="text-3xl text-gray-400">/ {quizResult.total}</span>
+                                </div>
+
+                                {quizResult.mistakes.length > 0 ? (
+                                    <div className="text-left bg-red-50 rounded-2xl p-6 border border-red-100 mb-8">
+                                        <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2">
+                                            <i className="fa-solid fa-triangle-exclamation"></i> Cần ôn tập lại:
+                                        </h4>
+                                        <ul className="space-y-3">
+                                            {quizResult.mistakes.map((m, idx) => (
+                                                <li key={idx} className="flex gap-3 text-red-900 bg-white p-3 rounded-xl shadow-sm">
+                                                    <span className="font-bold">{idx + 1}.</span>
+                                                    <div>
+                                                        <p className="font-medium mb-1">{m.question}</p>
+                                                        <p className="text-sm text-green-600 font-bold">Đáp án đúng: {m.answer}</p>
+                                                    </div>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ) : (
+                                    <div className="bg-green-50 text-green-800 p-4 rounded-2xl font-bold mb-8">
+                                        Tuyệt vời! Bạn đã trả lời đúng tất cả các câu hỏi.
+                                    </div>
+                                )}
+
+                                <div className="flex gap-4 justify-center">
+                                    <button onClick={() => startTopicPractice(activeTopic.id)} className="btn-primary">
+                                        <i className="fa-solid fa-rotate-right mr-2"></i> Làm lại
+                                    </button>
+                                    <button onClick={() => setView('home')} className="btn-secondary bg-gray-200 text-gray-800 hover:bg-gray-300">
+                                        Về trang chủ
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                );
+            };
+
+            const renderRandomMode = () => (
+                <div className="max-w-4xl mx-auto px-4 py-8">
+                    <button onClick={() => setView('home')} className="text-gray-500 hover:text-primary-blue mb-6 font-bold flex items-center gap-2">
+                        <i className="fa-solid fa-arrow-left"></i> Exit Practice
+                    </button>
+                    <QuizInterface 
+                        questions={quizQuestions} 
+                        onComplete={handleQuizComplete} 
+                        topicTitle="Random Mixed Practice"
+                    />
+                </div>
+            );
+
+            const renderGlobalResult = () => (
+                <div className="max-w-3xl mx-auto px-4 py-12 text-center">
+                    <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-12 border border-gray-100">
+                        <i className="fa-solid fa-medal text-7xl text-primary-yellow mb-6"></i>
+                        <h2 className="text-4xl font-extrabold text-primary-blue mb-4">Practice Complete!</h2>
+                        
+                        <div className="text-7xl font-black text-gray-800 my-8">
+                            {quizResult.score} <span className="text-4xl text-gray-400">/ {quizResult.total}</span>
+                        </div>
+
+                        {quizResult.mistakes.length > 0 && (
+                            <div className="text-left bg-gray-50 rounded-2xl p-6 mb-8 max-h-64 overflow-y-auto">
+                                <h4 className="font-bold text-gray-700 mb-3">Review these concepts:</h4>
+                                <ul className="space-y-2">
+                                    {quizResult.mistakes.map((m, idx) => (
+                                        <li key={idx} className="text-sm border-b pb-2 last:border-0">
+                                            <p className="font-medium text-gray-800">{m.question}</p>
+                                            <p className="text-green-600 font-bold mt-1">Answer: {m.answer}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+
+                        <div className="flex gap-4 justify-center">
+                            <button onClick={startRandomPractice} className="btn-primary">
+                                Try Another Random Set
+                            </button>
+                            <button onClick={() => setView('home')} className="bg-gray-200 text-gray-800 font-bold py-3 px-8 rounded-full hover:bg-gray-300 transition-colors">
+                                Home
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            return (
+                <div className="min-h-screen flex flex-col">
+                    {/* Chỉ hiện Header khi đã đăng nhập */}
+                    {view !== 'login' && <Header setView={setView} />}
+                    <main className="flex-grow">
+                        {/* Render LoginScreen như một component độc lập */}
+                        {view === 'login' && (
+                            <LoginScreen 
+                                onLogin={(data) => { 
+                                    setUserInfo(data); 
+                                    setView('home'); 
+                                }} 
+                            />
+                        )}
+                        {view === 'home' && renderHome()}
+                        {view === 'topic' && renderTopicView()}
+                        {view === 'random' && renderRandomMode()}
+                        {view === 'result' && renderGlobalResult()}
+                    </main>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
